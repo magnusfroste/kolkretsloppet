@@ -48,7 +48,9 @@ ok(!/speechSynthesis/.test(app + html), "ingen talsyntes i koden");
 ok(html.indexOf("ljud/lines.js") < html.indexOf("ljud/rosten.js"), "lines.js före rosten.js");
 ok(html.includes("kotten.js"), "kodsnutten finns");
 ok(html.includes('lang="sv"'), "lang=sv");
-ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(/https:\/\/www\.skolappar\.org/g, "")), "inga andra externa länkar");
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(kolkretsloppet|www)\.skolappar\.org\/[^"]*"/g;
+ok(!/https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(DELNING, "").replace(/https:\/\/www\.skolappar\.org/g, "")), "inga andra externa länkar");
 ok(fs.existsSync("./public/kort.png"), "kort.png finns");
 ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-48.png", "site.webmanifest"].forEach(f =>
   ok(fs.existsSync("./public/" + f), "saknar " + f));
